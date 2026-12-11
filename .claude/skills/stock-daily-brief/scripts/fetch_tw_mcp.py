@@ -13,7 +13,7 @@
 
 設計：
 - 每一塊資料都帶自己的 date，報告才能誠實講「這是哪天的數字」
-- 交易日以「加權指數最新一筆」判定；今天是交易日但法人資料還沒出 → 每 3 分鐘重抓，最多 --wait-minutes
+- 交易日以「加權指數最新一筆」判定；今天是交易日但法人資料還沒出 → 每 3 分鐘重抓，最多 --wait-minutes（預設 8，整支跑完 < 10 分鐘）
 - 融資融券約晚上 21:00 後才公布當日資料，下午跑拿到的是前一交易日，照實標註、不等
 - 技術指標用還原權息價計算（除權息缺口不會被當成下跌），漲跌以除權息參考價為準；
   52 週高低與走勢圖用原始收盤，和看盤軟體對得起來
@@ -392,8 +392,8 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--codes", default="")
     ap.add_argument("--date", default="", help="指定交易日 YYYYMMDD（補跑用，不等待）")
-    ap.add_argument("--wait-minutes", type=float, default=20,
-                    help="今天是交易日但法人資料還沒出時，最多等幾分鐘（預設 20）")
+    ap.add_argument("--wait-minutes", type=float, default=8,
+                    help="今天是交易日但法人資料還沒出時，最多等幾分鐘（預設 8）")
     ap.add_argument("--watchlist", default=os.path.join(
         os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "watchlist.json"))
     a = ap.parse_args()
