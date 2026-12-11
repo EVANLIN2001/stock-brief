@@ -37,9 +37,24 @@ HTML 儀表板。目標讀者是自己有部位、想知道今天發生什麼事
 
 ```bash
 cd <skill目錄>
-python3 scripts/fetch_tw.py --out /tmp/data_tw.json    # 台股場次
-python3 scripts/fetch_us.py --out /tmp/data_us.json    # 美股場次
+python3 scripts/fetch_tw_mcp.py --out /tmp/data_tw.json   # 台股場次（主要：公開 TW Stock MCP）
+python3 scripts/fetch_tw.py --out /tmp/data_tw.json       # 台股備援：直連證交所／櫃買
+python3 scripts/fetch_us.py --out /tmp/data_us.json       # 美股場次（排程改用富途連接器）
 ```
+
+**台股以 `fetch_tw_mcp.py` 為主。** 它呼叫公開的 TW Stock MCP Server
+（<https://TW-Stock-MCP-Server.fastmcp.app/mcp>，原始碼 twjackysu/TWSEMCPServer，免金鑰），
+資料來自證交所、櫃買、期交所、公開資訊觀測站，不碰 Yahoo。比舊版多了：
+
+- 漲跌以**除權息參考價**計算，技術指標用還原權息日 K（除息缺口不會被當成下跌）；
+  52 週高低與走勢圖用原始收盤
+- 每檔多了本益比／殖利率／淨值比、外資持股比率、最新月營收、當日（含前一日盤後）公司重訊、除權息事件
+- 大盤多了櫃買指數（不再因 Yahoo 掛掉而消失）、上市櫃法人買賣金額、台指期法人淨未平倉、成交值
+- 每一塊都帶自己的 `date`；今天是交易日但法人還沒公布會每 3 分鐘重抓（`--wait-minutes`，預設 20）
+- 融資融券約晚間 21:00 後才公布當日資料，下午跑會拿到前一交易日，`margin.note` 會寫明
+
+結束碼非 0（連行情都拿不到）才改跑 `fetch_tw.py`。臨時想查 MCP 其他工具（共約 177 支：
+期權、ETF、財報、股權分散……）可用 `python3 scripts/mcp_client.py <tool> '<json>'`。
 
 台股會抓證交所／櫃買官方的三大法人與融資融券，加上 Yahoo 一年歷史算技術指標；
 美股只有行情與技術面（美股沒有台股那種每日法人公開日報，13F 是季更新，
@@ -184,8 +199,10 @@ python3 scripts/build_dashboard.py \
 
 這份 skill 不會自己定時跑。要每天自動出，在 Claude 建兩個排程任務：
 
-- 台北時間週一至週五 16:00 →「跑今天的台股盤後戰報」
-- 台北時間週二至週六 07:00 →「跑昨晚的美股盤後戰報」
+- 台北時間週一至週五 16:17 →「跑今天的台股盤後戰報」（MCP 版，執行當下直接抓，不依賴 GitHub Actions）
+- 台北時間週二至週六 05:49 →「跑昨晚的美股盤後戰報」（富途版）
+
+GitHub Actions 的排程實測常延遲 9〜21 小時，`data/data_tw.json` 只當最後備援，讀到要先看 `generated_at`。
 
 （美股排週二到週六，因為對應的是週一到週五的美股交易日。）
 
@@ -197,7 +214,9 @@ stock-daily-brief/
 ├── assets/watchlist.json      追蹤清單，可直接編輯
 └── scripts/
     ├── common.py              HTTP、Yahoo 行情、技術指標
-    ├── fetch_tw.py            台股：證交所／櫃買官方籌碼 + 技術面
+    ├── mcp_client.py          公開 TW Stock MCP 的極簡用戶端（也可命令列直接查工具）
+    ├── fetch_tw_mcp.py        台股（主要）：經 MCP 抓官方行情／籌碼／估值／重訊＋還原技術面
+    ├── fetch_tw.py            台股（備援）：直連證交所／櫃買官方籌碼 + 技術面
     ├── fetch_us.py            美股：行情 + 技術面 + 大盤對照
     └── build_dashboard.py     渲染單檔 HTML
 ```

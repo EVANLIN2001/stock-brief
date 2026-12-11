@@ -239,12 +239,16 @@ def chipflow(chips, w=560):
         bw = abs(v) / mx * half
         x = mid if v >= 0 else mid - bw
         col = "var(--up)" if v > 0 else ("var(--down)" if v < 0 else "var(--dim)")
-        lab_x, anchor = (mid + bw + 8, "start") if v >= 0 else (mid - bw - 8, "end")
+        lab = fnum(v, 0, True)
+        lab_x, anchor, lab_col = (mid + bw + 8, "start", col) if v >= 0 else (mid - bw - 8, "end", col)
+        # 賣超最大的那條會長到左邊，數字會壓到「外資」字樣 → 改畫在長條裡
+        if v < 0 and lab_x - 7.4 * len(lab) < 58:
+            lab_x, anchor, lab_col = mid - bw + 8, "start", "var(--wafer)"
         bars += f'''
 <text x="6" y="{y + rh / 2 + 4:.0f}" fill="var(--silicon)" font-size="12">{esc(name)}</text>
 <rect x="{x:.1f}" y="{y}" width="{max(bw, 1.5):.1f}" height="{rh}" fill="{col}" opacity=".85" rx="1.5"/>
-<text x="{lab_x:.1f}" y="{y + rh / 2 + 4:.0f}" fill="{col}" font-size="12" font-weight="600"
-  text-anchor="{anchor}" font-family="var(--mono)">{fnum(v, 0, True)}</text>'''
+<text x="{lab_x:.1f}" y="{y + rh / 2 + 4:.0f}" fill="{lab_col}" font-size="12" font-weight="600"
+  text-anchor="{anchor}" font-family="var(--mono)">{lab}</text>'''
 
     tcol = "var(--up)" if (total or 0) > 0 else ("var(--down)" if (total or 0) < 0 else "var(--dim)")
     tot = (f'<text x="{w - 4}" y="14" fill="{tcol}" font-size="11.5" text-anchor="end" '
@@ -327,6 +331,82 @@ def trend_block(tr):
     return f'<div class="trend">{out}</div>'
 
 
+def fundamentals_grid(s):
+    """估值、外資持股、最新月營收（MCP 版資料才有；舊資料只有 valuation）。"""
+    v, fh, rv = s.get("valuation") or {}, s.get("foreign_holding") or {}, s.get("revenue") or {}
+    c = []
+    if v.get("pe") is not None:
+        c.append(cell("本益比", fnum(v["pe"], 2)))
+    if v.get("yield") is not None:
+        c.append(cell("殖利率", f'{fnum(v["yield"], 2)}%'))
+    if v.get("pb") is not None:
+        c.append(cell("股價淨值比", fnum(v["pb"], 2)))
+    if fh.get("ratio") is not None:
+        c.append(cell("外資持股比率", f'{fnum(fh["ratio"], 2)}%'))
+    if rv.get("revenue_k") is not None:
+        mon = rv.get("month", "")
+        lbl = f'{int(mon[5:7])} 月營收' if len(mon) >= 7 else "月營收"
+        c.append(cell(lbl, big(rv["revenue_k"] * 1000)))
+        if rv.get("yoy_pct") is not None:
+            c.append(cell("營收年增", f'<span class="{cls(rv["yoy_pct"])}">{fnum(rv["yoy_pct"], 1, True)}%</span>'))
+        if rv.get("mom_pct") is not None:
+            c.append(cell("營收月增", f'<span class="{cls(rv["mom_pct"])}">{fnum(rv["mom_pct"], 1, True)}%</span>'))
+        if rv.get("ytd_yoy_pct") is not None:
+            c.append(cell("累計年增", f'<span class="{cls(rv["ytd_yoy_pct"])}">{fnum(rv["ytd_yoy_pct"], 1, True)}%</span>'))
+    if not c:
+        return ""
+    dates = [x for x in (v.get("date"), fh.get("date")) if x]
+    meta = []
+    if dates:
+        meta.append(f'估值／外資持股：{esc(max(dates))}')
+    if rv.get("month"):
+        meta.append(f'營收月份：{esc(rv["month"])}')
+    foot = (f'<div style="font-size:11.5px;color:var(--dim);margin-top:6px">{"；".join(meta)}</div>'
+            if meta else "")
+    return f'<div class="grid">{"".join(c)}</div>{foot}'
+
+
+def mops_block(items):
+    li = ""
+    for it in items:
+        meta = f'{esc(it.get("date"))} {esc(it.get("time"))} · 公開資訊觀測站'
+        li += f'<li><div class="t">{esc(it.get("title"))}</div><div class="m">{meta}</div></li>'
+    return f'<ul class="news">{li}</ul>'
+
+
+def market_block(mc):
+    """大盤籌碼：上市／上櫃法人買賣超金額、台指期法人淨未平倉、成交值。"""
+    if not mc:
+        return ""
+    c = []
+    tw, tp, fu, to = mc.get("twse") or {}, mc.get("tpex") or {}, mc.get("futures") or {}, mc.get("turnover") or {}
+    for lbl, val in (("上市 外資", tw.get("foreign")), ("上市 投信", tw.get("trust")),
+                     ("上市 自營商", tw.get("dealer")), ("上市 法人合計", tw.get("total")),
+                     ("上櫃 外資", tp.get("foreign")), ("上櫃 投信", tp.get("trust")),
+                     ("上櫃 法人合計", tp.get("total"))):
+        if val is not None:
+            c.append(cell(f"{lbl}（億）", f'<span class="{cls(val)}">{fnum(val, 2, True)}</span>'))
+    if fu.get("foreign_net_oi") is not None:
+        chg = fu.get("foreign_net_oi_change")
+        ct = (f'<span style="font-size:10px;color:var(--dim)"> 日變 {fnum(chg, 0, True)}</span>'
+              if chg is not None else "")
+        c.append(cell("外資台指期淨未平倉（口）",
+                      f'<span class="{cls(fu["foreign_net_oi"])}">{fnum(fu["foreign_net_oi"], 0, True)}</span>{ct}'))
+    if fu.get("trust_net_oi") is not None:
+        c.append(cell("投信台指期淨未平倉（口）",
+                      f'<span class="{cls(fu["trust_net_oi"])}">{fnum(fu["trust_net_oi"], 0, True)}</span>'))
+    if to.get("value") is not None:
+        pv = to.get("prev_value")
+        pt = (f'<span style="font-size:10px;color:var(--dim)"> 前日 {fnum(pv, 0)}</span>' if pv else "")
+        c.append(cell("上市成交值（億）", f'{fnum(to["value"], 0)}{pt}'))
+    if not c:
+        return ""
+    ds = sorted({x.get("date") for x in (tw, tp, fu) if x.get("date")})
+    dtxt = f'<span style="color:var(--dim);font-size:10px">（{esc(" / ".join(ds))}）</span>' if ds else ""
+    return (f'<section class="card"><div class="body"><h3 class="sec-h">大盤籌碼 {dtxt}</h3>'
+            f'<div class="grid">{"".join(c)}</div></div></section>')
+
+
 def stock_card(s, note, is_tw):
     r = s.get("resolved") or {}
     t = s.get("technical") or {}
@@ -345,6 +425,8 @@ def stock_card(s, note, is_tw):
                     f'{chipflow(s["chips"])}</div>')
     if is_tw and s.get("margin"):
         m = s["margin"]
+        md = m.get("date")
+        mextra = f'<span style="color:var(--dim);font-size:10px">（{esc(md)}）</span>' if md else ""
         cs = [cell("融資餘額", f'{fnum(m.get("margin_balance"), 0)} 張'),
               cell("融資增減", f'<span class="{cls(m.get("margin_change"))}">'
                              f'{fnum(m.get("margin_change"), 0, True)}</span>'),
@@ -353,10 +435,23 @@ def stock_card(s, note, is_tw):
                              f'{fnum(m.get("short_change"), 0, True)}</span>')]
         if m.get("margin_util") is not None:
             cs.append(cell("資使用率", f'{fnum(m["margin_util"], 2)}%'))
-        secs.append(f'<div class="sec"><h3 class="sec-h">信用交易</h3>'
-                    f'<div class="grid">{"".join(cs)}</div></div>')
-    secs.append(f'<div class="sec"><h3 class="sec-h">技術面</h3>{tech_grid(t)}</div>')
+        mnote = (f'<div style="font-size:11.5px;color:var(--dim);margin-top:6px">{esc(m["note"])}</div>'
+                 if m.get("note") else "")
+        secs.append(f'<div class="sec"><h3 class="sec-h">信用交易 {mextra}</h3>'
+                    f'<div class="grid">{"".join(cs)}</div>{mnote}</div>')
+    tg = tech_grid(t)
+    if t.get("basis"):
+        tg += (f'<div style="font-size:11.5px;color:var(--dim);margin-top:6px">'
+               f'指標以{esc(t["basis"])}日K計算；52 週高低為原始收盤</div>')
+    secs.append(f'<div class="sec"><h3 class="sec-h">技術面</h3>{tg}</div>')
+    if is_tw:
+        fb = fundamentals_grid(s)
+        if fb:
+            secs.append(f'<div class="sec"><h3 class="sec-h">估值・外資持股・月營收</h3>{fb}</div>')
     secs.append(f'<div class="sec"><h3 class="sec-h">今日消息</h3>{news_block(note.get("news"))}</div>')
+    if is_tw and s.get("mops_news"):
+        secs.append(f'<div class="sec"><h3 class="sec-h">公司重訊（公開資訊觀測站）</h3>'
+                    f'{mops_block(s["mops_news"])}</div>')
     if note.get("trend"):
         secs.append(f'<div class="sec"><h3 class="sec-h">趨勢觀察</h3>{trend_block(note["trend"])}</div>')
 
@@ -364,6 +459,10 @@ def stock_card(s, note, is_tw):
     vtxt = f'{fnum((vol or 0) / 1000, 0)} 張' if is_tw and vol else (big(vol) if vol else "—")
     sub = (f'開 {fnum(r.get("open"))} · 高 {fnum(r.get("high"))} · 低 {fnum(r.get("low"))} · '
            f'量 {vtxt}')
+    if r.get("date"):
+        sub += f' · {esc(r["date"])}'
+    for ev in s.get("events") or []:
+        sub += f'<div class="warn" style="margin-top:4px">⚑ {esc(ev.get("note"))}</div>'
     return f'''<article class="card">
 <div class="card-hd">
   <div class="sym"><span class="code">{esc(code)}</span>
@@ -410,6 +509,8 @@ def main():
         if not src or not src.get("stocks"):
             continue
         body += ticker_row(src.get("context"))
+        if is_tw:
+            body += market_block(src.get("market_chips"))
         for s in src["stocks"]:
             key = s.get("code") or s.get("symbol")
             body += stock_card(s, per.get(key, {}), is_tw)
@@ -419,6 +520,13 @@ def main():
               + "<br>".join(esc(w) for w in warns) + "</div>") if warns else ""
 
     macro = f'<p class="lede">{esc(notes.get("macro"))}</p>' if notes.get("macro") else ""
+    # 資料檔自帶來源說明（MCP 版會帶）就用它；否則沿用原本的預設文字
+    src_note = next((x.get("source_note") for x in (tw, us) if x and x.get("source_note")), None)
+    src_html = (f'{esc(src_note)}<br>新聞與分析師觀點由網路搜尋整理，已改寫摘要，詳情請點連結看原文。'
+                if src_note else
+                '資料來源：台灣證券交易所 OpenAPI、證交所盤後資訊、櫃買中心 OpenAPI、Yahoo Finance。\n'
+                '  技術指標由收盤價自行計算（MA／RSI 14／KD 9,3,3／MACD 12,26,9）。\n'
+                '  新聞與分析師觀點由網路搜尋整理，已改寫摘要，詳情請點連結看原文。')
     out = f'''<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>盤後戰報 {esc(tdate)}｜{esc(label)}</title><style>{CSS}</style></head><body>
@@ -432,9 +540,7 @@ def main():
 {wblock}
 {body}
 <footer>
-  資料來源：台灣證券交易所 OpenAPI、證交所盤後資訊、櫃買中心 OpenAPI、Yahoo Finance。
-  技術指標由收盤價自行計算（MA／RSI 14／KD 9,3,3／MACD 12,26,9）。
-  新聞與分析師觀點由網路搜尋整理，已改寫摘要，詳情請點連結看原文。<br>
+  {src_html}<br>
   漲跌色彩統一採台股慣例：<span class="up">紅色為漲</span>、<span class="down">綠色為跌</span>，
   美股面板亦同，避免同一份報告出現兩套顏色語言。<br>
   產出時間：{esc(gen)}（台北時間）
