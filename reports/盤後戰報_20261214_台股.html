@@ -1,0 +1,200 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>盤後戰報 2026-12-14｜台股場次</title><style>
+:root{
+  --fab:#14161C; --panel:#1B1E26; --panel2:#20242E; --line:#2C313D;
+  --litho:#F5B944; --copper:#C9743E;
+  --wafer:#E9ECF2; --silicon:#8B93A4; --dim:#5E6675;
+  --up:#F04A45; --down:#17A67B;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono","Roboto Mono",Menlo,Consolas,monospace;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Helvetica Neue",sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fab);color:var(--wafer);font-family:var(--sans);
+  font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+.wrap{max-width:960px;margin:0 auto;padding:28px 20px 60px}
+a{color:var(--litho);text-decoration:none;border-bottom:1px solid rgba(245,185,68,.28)}
+a:hover{border-bottom-color:var(--litho)}
+:focus-visible{outline:2px solid var(--litho);outline-offset:2px}
+
+/* 標頭：一條琥珀細線 + 場次標記，像機台面板的狀態列 */
+.masthead{border-top:2px solid var(--litho);padding-top:14px;margin-bottom:26px}
+.eyebrow{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;
+  font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--litho);
+  text-transform:uppercase}
+.eyebrow .sep{color:var(--dim)}
+h1{font-size:27px;font-weight:700;letter-spacing:-.01em;margin:8px 0 6px}
+.lede{color:var(--silicon);font-size:15.5px;margin:0;max-width:64ch}
+
+/* 參考行情：一排小刻度 */
+.ticker{display:flex;flex-wrap:wrap;gap:1px;background:var(--line);
+  border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:22px 0 30px}
+.tick{flex:1 1 120px;background:var(--panel);padding:9px 12px}
+.tick .n{font-size:11px;color:var(--silicon);letter-spacing:.04em}
+.tick .v{font-family:var(--mono);font-size:15px;font-weight:600;margin-top:2px}
+.tick .c{font-family:var(--mono);font-size:11.5px}
+
+/* 個股卡 */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  margin-bottom:22px;overflow:hidden}
+.card-hd{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;
+  justify-content:space-between;padding:18px 20px 14px;
+  border-bottom:1px solid var(--line)}
+.sym{display:flex;align-items:baseline;gap:10px}
+.sym .code{font-family:var(--mono);font-size:12px;color:var(--litho);
+  letter-spacing:.1em;border:1px solid rgba(245,185,68,.35);border-radius:3px;
+  padding:1px 6px}
+.sym .nm{font-size:19px;font-weight:700}
+.sym .mk{font-size:11px;color:var(--dim)}
+.px{text-align:right;font-family:var(--mono);line-height:1.25}
+.px .p{font-size:30px;font-weight:700;letter-spacing:-.02em}
+.px .d{font-size:14px}
+.up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--silicon)}
+
+.body{padding:18px 20px 20px}
+.sec{margin-top:22px}
+.sec:first-child{margin-top:0}
+.sec-h{font-family:var(--mono);font-size:11px;letter-spacing:.16em;
+  color:var(--litho);text-transform:uppercase;margin:0 0 10px;
+  display:flex;align-items:center;gap:10px}
+.sec-h::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* 技術面數據格 */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:1px;
+  background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.cell{background:var(--panel2);padding:8px 10px}
+.cell .k{font-size:10.5px;color:var(--silicon);letter-spacing:.03em}
+.cell .v{font-family:var(--mono);font-size:14px;font-weight:600;margin-top:1px}
+
+/* 新聞 */
+.news{list-style:none;margin:0;padding:0}
+.news li{padding:11px 0;border-bottom:1px dashed var(--line)}
+.news li:last-child{border-bottom:0;padding-bottom:0}
+.news .t{font-weight:600;font-size:15px}
+.news .s{color:var(--silicon);font-size:13.5px;margin-top:3px}
+.news .m{font-family:var(--mono);font-size:10.5px;color:var(--dim);
+  letter-spacing:.05em;margin-top:4px}
+
+/* 趨勢觀察：靠左一條銅色標線 */
+.trend{border-left:2px solid var(--copper);padding:2px 0 2px 14px}
+.stance{display:inline-block;font-family:var(--mono);font-size:11px;
+  letter-spacing:.1em;padding:2px 8px;border-radius:3px;margin-bottom:8px;
+  background:rgba(201,116,62,.14);color:var(--copper);
+  border:1px solid rgba(201,116,62,.35)}
+.trend ul{margin:6px 0 0;padding-left:18px;color:var(--silicon);font-size:14px}
+.trend li{margin:3px 0}
+.lv{display:flex;gap:20px;flex-wrap:wrap;font-family:var(--mono);font-size:13px;
+  margin-top:10px;color:var(--silicon)}
+.lv b{color:var(--wafer);font-weight:600}
+
+.note{background:var(--panel2);border:1px solid var(--line);border-left:2px solid var(--litho);
+  border-radius:0 6px 6px 0;padding:11px 14px;font-size:13.5px;color:var(--silicon)}
+.warn{color:var(--copper)}
+
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);
+  font-size:12px;color:var(--dim);line-height:1.8}
+footer .dis{color:var(--silicon);margin-top:10px;padding:10px 12px;
+  background:var(--panel);border-radius:6px;border:1px solid var(--line)}
+svg{display:block;max-width:100%;height:auto}
+@media(max-width:600px){
+  .wrap{padding:20px 14px 44px} h1{font-size:22px}
+  .px .p{font-size:25px} .card-hd{gap:8px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
+}
+@media(prefers-reduced-motion:no-preference){
+  .card{animation:rise .4s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+@media print{body{background:#fff;color:#111}.card{break-inside:avoid}}
+</style></head><body>
+<div class="wrap">
+<header class="masthead">
+  <div class="eyebrow"><span>盤後戰報</span><span class="sep">/</span><span>台股場次</span>
+    <span class="sep">/</span><span>2026-12-14</span></div>
+  <h1>台股盤中反彈近千點、收盤僅漲 214 點；外資轉買上市 249 億，台積電漲 1.99% 收 2,050 但盤中高點卡在 5 日線，櫃買跌 1.28%、台半開高走低跌 2.25%</h1>
+  <p class="lede">加權指數收 37,028.17 點（+213.78，+0.58%），盤中一度大漲 997 點至 37,811 點後回吐近八成；櫃買指數收 286.98 點（−3.72，−1.28%）翻黑。上市三大法人買超 219.97 億元（外資 +249.07、投信 −30.66、自營商 +1.55），前一交易日為賣超 707.54 億；上櫃法人買超 43.60 億，櫃買指數卻下跌。外資台指期淨空單 91,932 口、較 12/11 減少 4,721 口，與現貨買超同方向，但仍是近 9.2 萬口的大額淨空；投信淨多單增至 97,075 口，現貨卻賣超 30.66 億。上市成交值 6,314.6 億元（證交所日統計，前日 6,196.8 億；媒體收盤稿引 6,153.7 億，統計口徑不同）。新台幣收 33.04 元、升 5.6 分，早盤曾貶至 33.145 元波段低點。分析師點出週三（12/16）台指期結算與量能不足壓抑反彈；本週另有 12/17 央行理監事會（市場對不動或升息半碼看法分歧）與美東 12/17 美光財報。</p>
+</header>
+
+<div class="ticker"><div class="tick"><div class="n">加權指數</div><div class="v up">37,028.17</div><div class="c up">+0.58%<span style="color:var(--dim)"> 2026-12-14</span></div></div><div class="tick"><div class="n">櫃買指數</div><div class="v down">286.98</div><div class="c down">-1.28%<span style="color:var(--dim)"> 2026-12-14</span></div></div></div><section class="card"><div class="body"><h3 class="sec-h">大盤籌碼 <span style="color:var(--dim);font-size:10px">（2026-12-14）</span></h3><div class="grid"><div class="cell"><div class="k">上市 外資（億）</div><div class="v"><span class="up">+249.07</span></div></div><div class="cell"><div class="k">上市 投信（億）</div><div class="v"><span class="down">-30.66</span></div></div><div class="cell"><div class="k">上市 自營商（億）</div><div class="v"><span class="up">+1.55</span></div></div><div class="cell"><div class="k">上市 法人合計（億）</div><div class="v"><span class="up">+219.97</span></div></div><div class="cell"><div class="k">上櫃 外資（億）</div><div class="v"><span class="up">+41.14</span></div></div><div class="cell"><div class="k">上櫃 投信（億）</div><div class="v"><span class="up">+3.17</span></div></div><div class="cell"><div class="k">上櫃 法人合計（億）</div><div class="v"><span class="up">+43.60</span></div></div><div class="cell"><div class="k">外資台指期淨未平倉（口）</div><div class="v"><span class="down">-91,932</span><span style="font-size:10px;color:var(--dim)"> 日變 +4,721</span></div></div><div class="cell"><div class="k">投信台指期淨未平倉（口）</div><div class="v"><span class="up">+97,075</span></div></div><div class="cell"><div class="k">上市成交值（億）</div><div class="v">6,315<span style="font-size:10px;color:var(--dim)"> 前日 6,197</span></div></div></div></div></section><article class="card">
+<div class="card-hd">
+  <div class="sym"><span class="code">2330</span>
+    <span class="nm">台積電</span><span class="mk">上市</span></div>
+  <div class="px"><div class="p up">2,050.00</div>
+    <div class="d up">▲ +40.00（+1.99%）</div></div>
+</div>
+<div class="body">
+  <div style="font-family:var(--mono);font-size:12px;color:var(--dim);margin-bottom:14px">開 2,045.00 · 高 2,080.00 · 低 2,030.00 · 量 28,002 張 · 2026-12-14</div>
+  <div class="sec"><h3 class="sec-h">價格走勢</h3><svg viewBox="0 0 560 104" role="img" aria-label="近 60 個交易日收盤走勢">
+<line x1="16" y1="16.0" x2="544" y2="16.0" stroke="var(--line)" stroke-width="1"/><line x1="16" y1="52.0" x2="544" y2="52.0" stroke="var(--line)" stroke-width="1"/><line x1="16" y1="88.0" x2="544" y2="88.0" stroke="var(--line)" stroke-width="1"/>
+<polyline points="186.0,27.8 195.0,27.6 203.9,27.3 212.9,27.4 221.8,27.7 230.8,28.3 239.7,28.6 248.7,29.1 257.6,29.5 266.6,30.1 275.5,31.0 284.5,32.4 293.4,33.8 302.4,35.9 311.3,38.7 320.3,40.8 329.2,42.5 338.2,43.4 347.1,44.3 356.1,45.1 365.0,46.5 374.0,48.1 382.9,49.6 391.9,51.4 400.8,54.0 409.8,56.2 418.7,57.3 427.7,59.0 436.6,60.6 445.6,61.8 454.5,62.1 463.5,62.2 472.4,61.9 481.4,61.4 490.3,60.6 499.3,61.2 508.2,62.2 517.2,63.9 526.1,65.3 535.1,67.4 544.0,68.4" fill="none" stroke="var(--dim)" stroke-width="1"
+  stroke-dasharray="3 3" opacity=".75"/>
+<polyline points="16.0,40.6 24.9,41.2 33.9,35.7 42.8,31.4 51.8,28.9 60.7,31.4 69.7,26.5 78.6,29.5 87.6,29.5 96.5,28.9 105.5,25.2 114.4,26.5 123.4,17.2 132.3,16.0 141.3,16.0 150.2,20.3 159.2,21.5 168.1,27.7 177.1,27.7 186.0,33.8 195.0,36.3 203.9,36.3 212.9,38.2 221.8,36.3 230.8,40.6 239.7,38.8 248.7,35.7 257.6,36.9 266.6,42.5 275.5,47.4 284.5,51.7 293.4,56.0 302.4,58.5 311.3,71.4 320.3,59.1 329.2,52.9 338.2,39.4 347.1,46.2 356.1,44.9 365.0,61.5 374.0,67.1 382.9,66.5 391.9,75.7 400.8,88.0 409.8,84.3 418.7,59.7 427.7,69.5 436.6,70.2 445.6,65.8 454.5,53.5 463.5,53.5 472.4,49.8 481.4,49.2 490.3,56.0 499.3,70.8 508.2,72.0 517.2,73.2 526.1,74.5 535.1,86.8 544.0,81.8" fill="none" stroke="var(--down)" stroke-width="1.8"
+  stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="544.0" cy="81.8" r="3.4" fill="var(--down)"/>
+<circle cx="544.0" cy="81.8" r="6.5" fill="none" stroke="var(--down)" opacity=".35"/>
+<text x="16" y="11" fill="var(--dim)" font-size="10"
+  font-family="var(--mono)">2,585.00</text>
+<text x="16" y="100" fill="var(--dim)" font-size="10"
+  font-family="var(--mono)">2,000.00</text>
+<text x="544" y="100" fill="var(--dim)" font-size="10" text-anchor="end"
+  font-family="var(--mono)">近 60 交易日 · 虛線為 MA20</text>
+</svg></div><div class="sec"><h3 class="sec-h">三大法人買賣超 <span style="color:var(--dim);font-size:10px">（2026-12-14）</span></h3><svg viewBox="0 0 560 162" role="img" aria-label="三大法人買賣超，單位張"><line x1="62.0" y1="14" x2="62.0" y2="140" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 4"/><text x="62.0" y="154" fill="var(--dim)" font-size="9.5" text-anchor="middle" font-family="var(--mono)">2,186</text><line x1="171.0" y1="14" x2="171.0" y2="140" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 4"/><text x="171.0" y="154" fill="var(--dim)" font-size="9.5" text-anchor="middle" font-family="var(--mono)">1,093</text><line x1="280.0" y1="14" x2="280.0" y2="140" stroke="var(--litho)" stroke-width="1.2" /><text x="280.0" y="154" fill="var(--dim)" font-size="9.5" text-anchor="middle" font-family="var(--mono)">0</text><line x1="389.0" y1="14" x2="389.0" y2="140" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 4"/><text x="389.0" y="154" fill="var(--dim)" font-size="9.5" text-anchor="middle" font-family="var(--mono)">1,093</text><line x1="498.0" y1="14" x2="498.0" y2="140" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 4"/><text x="498.0" y="154" fill="var(--dim)" font-size="9.5" text-anchor="middle" font-family="var(--mono)">2,186</text>
+<text x="6" y="39" fill="var(--silicon)" font-size="12">外資</text>
+<rect x="280.0" y="22" width="218.0" height="26" fill="var(--up)" opacity=".85" rx="1.5"/>
+<text x="506.0" y="39" fill="var(--up)" font-size="12" font-weight="600"
+  text-anchor="start" font-family="var(--mono)">+2,186</text>
+<text x="6" y="77" fill="var(--silicon)" font-size="12">投信</text>
+<rect x="256.8" y="60" width="23.2" height="26" fill="var(--down)" opacity=".85" rx="1.5"/>
+<text x="248.8" y="77" fill="var(--down)" font-size="12" font-weight="600"
+  text-anchor="end" font-family="var(--mono)">-233</text>
+<text x="6" y="115" fill="var(--silicon)" font-size="12">自營商</text>
+<rect x="280.0" y="98" width="133.1" height="26" fill="var(--up)" opacity=".85" rx="1.5"/>
+<text x="421.1" y="115" fill="var(--up)" font-size="12" font-weight="600"
+  text-anchor="start" font-family="var(--mono)">+1,335</text><text x="556" y="14" fill="var(--up)" font-size="11.5" text-anchor="end" font-family="var(--mono)">合計 +3,288 張</text><text x="6" y="14" fill="var(--dim)" font-size="10.5" font-family="var(--mono)">單位：張（賣超 ← | → 買超）</text></svg></div><div class="sec"><h3 class="sec-h">信用交易 <span style="color:var(--dim);font-size:10px">（2026-12-11）</span></h3><div class="grid"><div class="cell"><div class="k">融資餘額</div><div class="v">27,298 張</div></div><div class="cell"><div class="k">融資增減</div><div class="v"><span class="down">-371</span></div></div><div class="cell"><div class="k">融券餘額</div><div class="v">2 張</div></div><div class="cell"><div class="k">融券增減</div><div class="v"><span class="down">-1</span></div></div></div><div style="font-size:11.5px;color:var(--dim);margin-top:6px">融資融券約晚間 21:00 後才公布當日資料，此為前一交易日餘額</div></div><div class="sec"><h3 class="sec-h">技術面</h3><div class="grid"><div class="cell"><div class="k">均線位置</div><div class="v"><span style="font-size:12.5px">空頭排列</span></div></div><div class="cell"><div class="k">MA5</div><div class="v"><span class="down">2,081.19</span></div></div><div class="cell"><div class="k">MA20</div><div class="v"><span class="down">2,153.13</span></div></div><div class="cell"><div class="k">MA60</div><div class="v"><span class="down">2,321.02</span></div></div><div class="cell"><div class="k">20日乖離</div><div class="v"><span class="down">-4.79%</span></div></div><div class="cell"><div class="k">RSI 14</div><div class="v">38.7<span style="font-size:10px;color:var(--dim)"></span></div></div><div class="cell"><div class="k">KD (9)</div><div class="v">16.5 / 28.7<span style="font-size:10px;color:var(--dim)"> K<D</span></div></div><div class="cell"><div class="k">MACD 柱</div><div class="v"><span class="down">-11.44</span></div></div><div class="cell"><div class="k">量能 / 5日均</div><div class="v">0.85x</div></div><div class="cell"><div class="k">52週高 / 低</div><div class="v"><span style="font-size:12px">2,585.0 / 1,430.0</span></div></div><div class="cell"><div class="k">距 52 週高</div><div class="v"><span class="down">-20.7%</span></div></div></div><div style="font-size:11.5px;color:var(--dim);margin-top:6px">指標以還原權息日K計算；52 週高低為原始收盤</div></div><div class="sec"><h3 class="sec-h">估值・外資持股・月營收</h3><div class="grid"><div class="cell"><div class="k">本益比</div><div class="v">20.46</div></div><div class="cell"><div class="k">殖利率</div><div class="v">1.09%</div></div><div class="cell"><div class="k">股價淨值比</div><div class="v">7.45</div></div><div class="cell"><div class="k">外資持股比率</div><div class="v">67.45%</div></div><div class="cell"><div class="k">11 月營收</div><div class="v">5,619.07億</div></div><div class="cell"><div class="k">營收年增</div><div class="v"><span class="up">+63.5%</span></div></div><div class="cell"><div class="k">營收月增</div><div class="v"><span class="down">-4.3%</span></div></div><div class="cell"><div class="k">累計年增</div><div class="v"><span class="up">+45.3%</span></div></div></div><div style="font-size:11.5px;color:var(--dim);margin-top:6px">估值／外資持股：2026-12-11；營收月份：2026-11</div></div><div class="sec"><h3 class="sec-h">今日消息</h3><ul class="news"><li><div class="t"><a href="https://finance.ettoday.net/news/3288473" target="_blank" rel="noopener">台積電最後一單灌4679張漲40元至2050 台股漲214點險守37K</a></div><div class="s">收盤前湧入 4,679 張買單，台積電終場收 2,050 元、漲 40 元；加權指數盤中高低差逾 900 點，終場守住 37,000 點。</div><div class="m">ETtoday財經雲 · 2026-12-14</div></li><li><div class="t"><a href="https://www.ftnn.com.tw/news/604897" target="_blank" rel="noopener">台積電驚人目標價出爐！小摩、大摩、花旗、高盛等6大外資逆勢大盤送暖 2027首季營收季增3%</a></div><div class="s">報導彙整小摩、大摩、花旗、高盛、瑞銀、麥格理 6 家外資的正面看法，目標價區間 3,088–4,410 元，未逐家列示；外資預估 2027 年首季營收季增約 3%、全年年增 35%–40%。</div><div class="m">FTNN 新聞網 · 2026-12-14</div></li><li><div class="t"><a href="https://ec.ltn.com.tw/article/breakingnews/5671261" target="_blank" rel="noopener">獨家專訪》台積電與美洽談配額認定與豁免清單 鄭麗君證實</a></div><div class="s">行政院副院長鄭麗君表示半導體 232 關稅稅率尚未定案，台灣依 MOU 取得配額內零關稅、配額外 15% 不疊加。台積電正與美方談配額認定與豁免清單，配額在美建廠期間為規劃產能 2.5 倍、完工後降為 1.5 倍。</div><div class="m">自由財經 · 2026-12-14</div></li><li><div class="t"><a href="https://www.ctee.com.tw/news/20261209700049-430501" target="_blank" rel="noopener">美禁令衝擊 台積、三星暫停陸車先進製程訂單</a></div><div class="s">陸媒引述車用供應鏈消息，台積電、三星暫停部分大陸客戶的先進製程車用晶片專案，原因是美國商務部取消部分陸系客戶的自行核驗途徑。屬業界消息，台積電僅重申將遵守相關法規。</div><div class="m">工商時報 · 2026-12-09</div></li><li><div class="t"><a href="https://finance.technews.tw/2026/12/14/bucking-the-trend-deutsche-bank-remains-bullish-predicting-the-ai-%E2%80%8B%E2%80%8Bmemory-supercycle-will-extend-through-2028" target="_blank" rel="noopener">美光財報公布前夕，德銀逆勢看多指 AI 記憶體超級週期延續至 2028 年</a></div><div class="s">德銀認為 DRAM 供給吃緊可能延續到 2028 年，即使悲觀情境美光毛利率仍在 50% 以上；美光本週公布財報，是檢驗 HBM／DRAM 景氣與 AI 需求的關鍵事件。</div><div class="m">TechNews 科技新報 · 2026-12-14</div></li></ul></div><div class="sec"><h3 class="sec-h">趨勢觀察</h3><div class="trend"><span class="stance">技術面偏空</span><ul><li>收盤 2,050 元（+40，+1.99%），盤中高點 2,080 正好碰到 5 日線 2,081 後回落，收盤仍在 5／10／20／60 日線（2,081／2,167／2,153／2,321）之下</li><li>20 日乖離由 −6.99% 收斂到 −4.79%，RSI 14 由 34.9 回升至 38.7；但 K 值 16.5 較前日 17.5 再降，仍低於 D 值 28.7，未出現黃金交叉</li><li>MACD 綠柱由 −9.87 擴大到 −11.44，DIF −53.4 續往下：價格反彈，動能指標尚未跟上</li><li>外資由 12/11 賣超 7,111 張、12/10 賣超 4,967 張轉為買超 2,186 張，自營商買超 1,335 張，投信賣超 233 張，三大法人合計買超 3,288 張</li><li>反彈量縮：成交 28,002 張、為 5 日均量 0.85 倍，低於 12/11 下跌日的 39,833 張</li><li>融資餘額 27,298 張（12/11，減 371 張）；12/14 融資資料晚間 21:00 後才公布</li></ul><div class="lv"><span>支撐 <b>2,000（12/11 低點、11/20 收盤）；1,970（11/20、11/23 盤中低點）</b></span><span>壓力 <b>2,081（5 日線，今日高點 2,080）、2,153（月線）、2,167（10 日線）</b></span><span>分析師目標價 <b>FTNN 12/14 彙整小摩、大摩、花旗、高盛、瑞銀、麥格理 6 家外資，目標價區間 3,088–4,410 元（未逐家列示）</b></span></div><div class="note" style="margin-top:12px">接下來看：能否站上 5 日線 2,081；外資買超能否延續；K 值在 20 以下是否黃金交叉、MACD 綠柱是否收斂；12/16 台指期結算前後外資淨空單變化、12/18 清晨美光財報</div></div></div>
+</div></article><article class="card">
+<div class="card-hd">
+  <div class="sym"><span class="code">5425</span>
+    <span class="nm">台半</span><span class="mk">上櫃</span></div>
+  <div class="px"><div class="p down">60.70</div>
+    <div class="d down">▼ -1.40（-2.25%）</div></div>
+</div>
+<div class="body">
+  <div style="font-family:var(--mono);font-size:12px;color:var(--dim);margin-bottom:14px">開 65.00 · 高 65.00 · 低 60.60 · 量 1,692 張 · 2026-12-14</div>
+  <div class="sec"><h3 class="sec-h">價格走勢</h3><svg viewBox="0 0 560 104" role="img" aria-label="近 60 個交易日收盤走勢">
+<line x1="16" y1="16.0" x2="544" y2="16.0" stroke="var(--line)" stroke-width="1"/><line x1="16" y1="52.0" x2="544" y2="52.0" stroke="var(--line)" stroke-width="1"/><line x1="16" y1="88.0" x2="544" y2="88.0" stroke="var(--line)" stroke-width="1"/>
+<polyline points="186.0,29.5 195.0,29.2 203.9,29.5 212.9,29.6 221.8,29.5 230.8,29.9 239.7,30.2 248.7,30.4 257.6,30.8 266.6,31.6 275.5,32.4 284.5,33.9 293.4,35.6 302.4,38.0 311.3,40.4 320.3,42.6 329.2,44.3 338.2,45.7 347.1,47.0 356.1,48.2 365.0,49.6 374.0,51.1 382.9,52.7 391.9,54.6 400.8,57.3 409.8,59.3 418.7,60.9 427.7,63.1 436.6,64.9 445.6,66.4 454.5,67.5 463.5,68.0 472.4,68.6 481.4,68.6 490.3,68.5 499.3,69.3 508.2,70.2 517.2,71.4 526.1,72.2 535.1,73.7 544.0,74.8" fill="none" stroke="var(--dim)" stroke-width="1"
+  stroke-dasharray="3 3" opacity=".75"/>
+<polyline points="16.0,40.7 24.9,32.4 33.9,35.8 42.8,35.8 51.8,34.7 60.7,34.4 69.7,31.0 78.6,32.9 87.6,30.9 96.5,30.6 105.5,28.3 114.4,21.4 123.4,16.0 132.3,23.7 141.3,17.5 150.2,23.7 159.2,23.7 168.1,30.9 177.1,28.7 186.0,36.0 195.0,35.8 203.9,37.6 212.9,39.0 221.8,33.7 230.8,41.6 239.7,40.6 248.7,36.3 257.6,40.1 266.6,46.1 275.5,47.5 284.5,57.3 293.4,55.9 302.4,65.1 311.3,71.7 320.3,61.1 329.2,56.4 338.2,52.5 347.1,57.3 356.1,52.1 365.0,63.7 374.0,67.1 382.9,67.9 391.9,78.0 400.8,88.0 409.8,81.6 418.7,72.0 427.7,80.8 436.6,75.0 445.6,76.6 454.5,70.7 463.5,65.9 472.4,69.3 481.4,64.4 490.3,69.1 499.3,76.9 508.2,75.1 517.2,76.0 526.1,73.4 535.1,82.6 544.0,84.8" fill="none" stroke="var(--down)" stroke-width="1.8"
+  stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="544.0" cy="84.8" r="3.4" fill="var(--down)"/>
+<circle cx="544.0" cy="84.8" r="6.5" fill="none" stroke="var(--down)" opacity=".35"/>
+<text x="16" y="11" fill="var(--dim)" font-size="10"
+  font-family="var(--mono)">105.50</text>
+<text x="16" y="100" fill="var(--dim)" font-size="10"
+  font-family="var(--mono)">58.60</text>
+<text x="544" y="100" fill="var(--dim)" font-size="10" text-anchor="end"
+  font-family="var(--mono)">近 60 交易日 · 虛線為 MA20</text>
+</svg></div><div class="sec"><h3 class="sec-h">三大法人買賣超 <span style="color:var(--dim);font-size:10px">（2026-12-14）</span></h3><svg viewBox="0 0 560 162" role="img" aria-label="三大法人買賣超，單位張"><line x1="62.0" y1="14" x2="62.0" y2="140" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 4"/><text x="62.0" y="154" fill="var(--dim)" font-size="9.5" text-anchor="middle" font-family="var(--mono)">95</text><line x1="171.0" y1="14" x2="171.0" y2="140" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 4"/><text x="171.0" y="154" fill="var(--dim)" font-size="9.5" text-anchor="middle" font-family="var(--mono)">47</text><line x1="280.0" y1="14" x2="280.0" y2="140" stroke="var(--litho)" stroke-width="1.2" /><text x="280.0" y="154" fill="var(--dim)" font-size="9.5" text-anchor="middle" font-family="var(--mono)">0</text><line x1="389.0" y1="14" x2="389.0" y2="140" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 4"/><text x="389.0" y="154" fill="var(--dim)" font-size="9.5" text-anchor="middle" font-family="var(--mono)">47</text><line x1="498.0" y1="14" x2="498.0" y2="140" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 4"/><text x="498.0" y="154" fill="var(--dim)" font-size="9.5" text-anchor="middle" font-family="var(--mono)">95</text>
+<text x="6" y="39" fill="var(--silicon)" font-size="12">外資</text>
+<rect x="280.0" y="22" width="218.0" height="26" fill="var(--up)" opacity=".85" rx="1.5"/>
+<text x="506.0" y="39" fill="var(--up)" font-size="12" font-weight="600"
+  text-anchor="start" font-family="var(--mono)">+95</text>
+<text x="6" y="77" fill="var(--silicon)" font-size="12">投信</text>
+<rect x="280.0" y="60" width="1.5" height="26" fill="var(--dim)" opacity=".85" rx="1.5"/>
+<text x="288.0" y="77" fill="var(--dim)" font-size="12" font-weight="600"
+  text-anchor="start" font-family="var(--mono)">0</text>
+<text x="6" y="115" fill="var(--silicon)" font-size="12">自營商</text>
+<rect x="280.0" y="98" width="63.7" height="26" fill="var(--up)" opacity=".85" rx="1.5"/>
+<text x="351.7" y="115" fill="var(--up)" font-size="12" font-weight="600"
+  text-anchor="start" font-family="var(--mono)">+28</text><text x="556" y="14" fill="var(--up)" font-size="11.5" text-anchor="end" font-family="var(--mono)">合計 +122 張</text><text x="6" y="14" fill="var(--dim)" font-size="10.5" font-family="var(--mono)">單位：張（賣超 ← | → 買超）</text></svg></div><div class="sec"><h3 class="sec-h">信用交易 <span style="color:var(--dim);font-size:10px">（2026-12-11）</span></h3><div class="grid"><div class="cell"><div class="k">融資餘額</div><div class="v">8,522 張</div></div><div class="cell"><div class="k">融資增減</div><div class="v"><span class="down">-51</span></div></div><div class="cell"><div class="k">融券餘額</div><div class="v">12 張</div></div><div class="cell"><div class="k">融券增減</div><div class="v"><span class="down">-7</span></div></div><div class="cell"><div class="k">資使用率</div><div class="v">12.93%</div></div></div><div style="font-size:11.5px;color:var(--dim);margin-top:6px">融資融券約晚間 21:00 後才公布當日資料，此為前一交易日餘額</div></div><div class="sec"><h3 class="sec-h">技術面</h3><div class="grid"><div class="cell"><div class="k">均線位置</div><div class="v"><span style="font-size:12.5px">空頭排列</span></div></div><div class="cell"><div class="k">MA5</div><div class="v"><span class="down">64.86</span></div></div><div class="cell"><div class="k">MA20</div><div class="v"><span class="down">67.22</span></div></div><div class="cell"><div class="k">MA60</div><div class="v"><span class="down">82.53</span></div></div><div class="cell"><div class="k">20日乖離</div><div class="v"><span class="down">-9.71%</span></div></div><div class="cell"><div class="k">RSI 14</div><div class="v">37.8<span style="font-size:10px;color:var(--dim)"></span></div></div><div class="cell"><div class="k">KD (9)</div><div class="v">18.4 / 33.3<span style="font-size:10px;color:var(--dim)"> K<D</span></div></div><div class="cell"><div class="k">MACD 柱</div><div class="v"><span class="up">+0.02</span></div></div><div class="cell"><div class="k">量能 / 5日均</div><div class="v">1.08x</div></div><div class="cell"><div class="k">52週高 / 低</div><div class="v"><span style="font-size:12px">144.0 / 50.8</span></div></div><div class="cell"><div class="k">距 52 週高</div><div class="v"><span class="down">-57.9%</span></div></div></div><div style="font-size:11.5px;color:var(--dim);margin-top:6px">指標以還原權息日K計算；52 週高低為原始收盤</div></div><div class="sec"><h3 class="sec-h">估值・外資持股・月營收</h3><div class="grid"><div class="cell"><div class="k">本益比</div><div class="v">19.35</div></div><div class="cell"><div class="k">殖利率</div><div class="v">3.26%</div></div><div class="cell"><div class="k">股價淨值比</div><div class="v">1.88</div></div><div class="cell"><div class="k">外資持股比率</div><div class="v">24.82%</div></div><div class="cell"><div class="k">11 月營收</div><div class="v">17.88億</div></div><div class="cell"><div class="k">營收年增</div><div class="v"><span class="up">+24.3%</span></div></div><div class="cell"><div class="k">營收月增</div><div class="v"><span class="down">-6.6%</span></div></div><div class="cell"><div class="k">累計年增</div><div class="v"><span class="up">+12.0%</span></div></div></div><div style="font-size:11.5px;color:var(--dim);margin-top:6px">估值／外資持股：2026-12-11；營收月份：2026-11</div></div><div class="sec"><h3 class="sec-h">今日消息</h3><ul class="news"><li><div class="t"><a href="https://setn.com/news/1955208" target="_blank" rel="noopener">AI雜音攪動盤面！「214檔」法人評等一次看</a></div><div class="s">本土法人依 11 月營收更新評等，功率元件族群中強茂目標價 130 元，台半與朋程列為「中立」，未給目標價。</div><div class="m">三立新聞網 · 2026-12-14</div></li><li><div class="t"><a href="https://news.cnyes.com/news/id/6602644" target="_blank" rel="noopener">功率半導體漲不停 瑞薩年內二度出手、明年起生效</a></div><div class="s">瑞薩第二波漲價 2027 年 1 月 1 日生效，英飛凌、德儀年內也多次調價；報導指台半與強茂計畫 10 月對現貨市場再漲 10%–15%。屬產業背景，非本週新聞。</div><div class="m">鉅亨網 · 2026-09-10</div></li><li><div class="t"><a href="https://www.ctee.com.tw/news/20261005700909-430201" target="_blank" rel="noopener">功率元件供需吃緊！台半、富鼎、尼克森強鎖漲停 強茂一度亮燈</a></div><div class="s">英飛凌台灣區總經理表示功率元件供需吃緊可能延續 2 至 3 年，台半當日漲停至 112 元。屬產業背景，非本週新聞。</div><div class="m">工商時報 · 2026-10-05</div></li></ul></div><div class="sec"><h3 class="sec-h">趨勢觀察</h3><div class="trend"><span class="stance">技術面偏空</span><ul><li>開盤 65.0 即為最高，收在 60.7、貼近最低 60.6，開高走低收長黑，跌 1.4 元（−2.25%），盤中振幅 4.4 元</li><li>收盤低於 5／10／20／60 日線（64.86／67.88／67.22／82.53），20 日乖離由 −8.56% 擴大到 −9.71%</li><li>K 值由 27.3 降至 18.4、跌破 20，仍低於 D 值 33.3；RSI 14 由 39.0 降至 37.8</li><li>MACD 紅柱連兩日縮小（12/10 +0.68 → 12/11 +0.32 → 今日 +0.02），DIF（−3.96）與訊號線（−3.98）幾乎重疊</li><li>三大法人買超 122 張（外資 +95、自營商 +28），股價仍收黑，籌碼與價格背離；櫃買指數同日跌 1.28%</li><li>融資餘額 8,522 張（12/11，減 51 張），資使用率 12.93%；距 52 週高 144 元 −57.9%，52 週低 50.8 元</li></ul><div class="lv"><span>支撐 <b>60（整數關卡，今日低點 60.6）、58.6（11/20 收盤低點）、54.4（11/23 盤中低點）</b></span><span>壓力 <b>64.9（5 日線）／65.0（今日開盤高點）、67.2（月線）、67.9（10 日線）</b></span><span>分析師目標價 <b>查無具名券商目標價；三立 12/14 整理之本土法人評等為「中立」，未附目標價</b></span></div><div class="note" style="margin-top:12px">接下來看：60 元與 11/20 收盤低點 58.6 能否守住；MACD 柱是否翻負；今晚公布的 12/14 融資增減；法人買超與股價下跌的背離是否延續</div></div></div>
+</div></article>
+<footer>
+  資料來源：公開的 TW Stock MCP Server（twjackysu/TWSEMCPServer），彙整證交所、櫃買中心、期交所、公開資訊觀測站官方資料。技術指標以還原權息日K自行計算（MA／RSI 14／KD 9,3,3／MACD 12,26,9），52 週高低與走勢圖為原始收盤。<br>新聞與分析師觀點由網路搜尋整理，已改寫摘要，詳情請點連結看原文。<br>
+  漲跌色彩統一採台股慣例：<span class="up">紅色為漲</span>、<span class="down">綠色為跌</span>，
+  美股面板亦同，避免同一份報告出現兩套顏色語言。<br>
+  產出時間：2026-12-14 16:20（台北時間）
+  <div class="dis">這份報告是公開資訊的整理與技術指標的計算結果，不是投資建議，也沒有預測價格。
+  技術訊號描述的是「目前的狀態」而非「未來的結果」，籌碼與新聞都可能在下一個交易日反轉。
+  任何買賣決定請自行判斷並承擔風險。</div>
+</footer>
+</div></body></html>
