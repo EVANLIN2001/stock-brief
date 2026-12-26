@@ -1,6 +1,6 @@
 {
  "market": "us",
- "generated_at": "2026-12-25 09:31",
+ "generated_at": "2026-12-26 09:28",
  "trading_date": "2026-12-24",
  "stocks": [
   {
@@ -27,8 +27,8 @@
     "high52": 1213.56,
     "low52": 285.41,
     "pct_from_high52": -37.36,
-    "vol": 15566977.0,
-    "vol_ma5": 33753266,
+    "vol": 15560582.0,
+    "vol_ma5": 33751987,
     "vol_ratio": 0.46,
     "ma_alignment": "均線糾結"
    },
@@ -40,7 +40,7 @@
     "close": 760.19,
     "change": -10.84,
     "change_pct": -1.41,
-    "volume_shares": 15566977.0,
+    "volume_shares": 15560582.0,
     "source": "stockanalysis.com"
    },
    "history": [
@@ -342,7 +342,7 @@
     {
      "d": "2026-12-24",
      "c": 760.19,
-     "v": 15566977.0
+     "v": 15560582.0
     }
    ]
   }
