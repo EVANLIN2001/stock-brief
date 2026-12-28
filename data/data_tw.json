@@ -1,7 +1,7 @@
 {
  "market": "tw",
- "generated_at": "2026-12-25 22:59",
- "trading_date": "2026-12-24",
+ "generated_at": "2026-12-29 02:01",
+ "trading_date": "2026-12-28",
  "stocks": [
   {
    "code": "2330",
@@ -44,34 +44,29 @@
    },
    "technical": {
     "close": 2120.0,
-    "prev_close": 2065.0,
-    "change": 55.0,
-    "change_pct": 2.66,
-    "ma5": 2130.0,
-    "ma10": 2082.0,
-    "ma20": 2147.25,
-    "ma60": 2281.75,
-    "bias20": -1.27,
+    "prev_close": 2120.0,
+    "change": 0.0,
+    "change_pct": 0.0,
+    "ma5": 2129.0,
+    "ma10": 2093.0,
+    "ma20": 2144.25,
+    "ma60": 2275.83,
+    "bias20": -1.13,
     "rsi14": 47.4,
-    "k9": 61.5,
-    "d9": 55.1,
-    "dif": -36.749,
-    "macd": -44.927,
-    "osc": 8.179,
+    "k9": 63.2,
+    "d9": 57.8,
+    "dif": -33.614,
+    "macd": -42.665,
+    "osc": 9.051,
     "high52": 2585.0,
     "low52": 1430.0,
     "pct_from_high52": -17.99,
-    "vol": 14879244.0,
-    "vol_ma5": 29558655,
-    "vol_ratio": 0.5,
+    "vol": 19343792.0,
+    "vol_ma5": 22557344,
+    "vol_ratio": 0.86,
     "ma_alignment": "空頭排列"
    },
    "history": [
-    {
-     "d": "2026-09-29",
-     "c": 2475.0,
-     "v": 26893348.0
-    },
     {
      "d": "2026-09-30",
      "c": 2480.0,
@@ -366,21 +361,23 @@
      "d": "2026-12-24",
      "c": 2120.0,
      "v": 14879244.0
+    },
+    {
+     "d": "2026-12-28",
+     "c": 2120.0,
+     "v": 19343792.0
     }
    ],
    "resolved": {
-    "date": "2026-12-24",
-    "name": "台積電",
+    "date": "2026-12-28",
     "open": 2100.0,
-    "high": 2140.0,
-    "low": 2095.0,
+    "high": 2135.0,
+    "low": 2090.0,
     "close": 2120.0,
-    "change": 55.0,
-    "volume_shares": 14879244.0,
-    "turnover": 31465122842.0,
-    "transactions": 48587.0,
-    "source": "證交所/櫃買官方",
-    "change_pct": 2.66
+    "change": 0.0,
+    "change_pct": 0.0,
+    "volume_shares": 19343792.0,
+    "source": "證交所官方月成交檔（官方日成交檔尚未更新）"
    }
   },
   {
@@ -389,64 +386,59 @@
    "market": "TPEx",
    "yahoo": "5425.TWO",
    "quote": {
-    "date": "2026-12-24",
+    "date": "2026-12-28",
     "name": "台半",
-    "open": 68.2,
-    "high": 68.3,
-    "low": 65.9,
-    "close": 66.5,
-    "change": 0.1,
-    "volume_shares": 1151000.0,
-    "turnover": 76782900.0,
-    "transactions": 879.0
+    "open": 66.1,
+    "high": 68.0,
+    "low": 64.6,
+    "close": 67.0,
+    "change": 0.5,
+    "volume_shares": 1432000.0,
+    "turnover": 95620400.0,
+    "transactions": 1127.0
    },
    "chips": {
-    "date": "2026-12-24",
-    "foreign_net": -47.452,
+    "date": "2026-12-28",
+    "foreign_net": 280.468,
     "trust_net": 0.0,
-    "dealer_net": 12.002,
-    "total_net": -35.45,
+    "dealer_net": 3.083,
+    "total_net": 283.551,
     "unit": "張"
    },
    "margin": {
-    "date": "2026-12-24",
-    "margin_balance": 8424.0,
-    "margin_change": -37.0,
-    "margin_util": 12.78,
-    "short_balance": 52.0,
-    "short_change": -4.0,
+    "date": "2026-12-28",
+    "margin_balance": 8408.0,
+    "margin_change": -16.0,
+    "margin_util": 12.76,
+    "short_balance": 49.0,
+    "short_change": -3.0,
     "unit": "張"
    },
    "technical": {
-    "close": 66.5,
-    "prev_close": 66.4,
-    "change": 0.1,
-    "change_pct": 0.15,
-    "ma5": 68.12,
-    "ma10": 65.1,
-    "ma20": 67.15,
-    "ma60": 78.89,
-    "bias20": -0.96,
-    "rsi14": 46.7,
-    "k9": 67.3,
-    "d9": 62.4,
-    "dif": -1.963,
-    "macd": -2.888,
-    "osc": 0.926,
+    "close": 67.0,
+    "prev_close": 66.5,
+    "change": 0.5,
+    "change_pct": 0.75,
+    "ma5": 68.24,
+    "ma10": 65.59,
+    "ma20": 67.2,
+    "ma60": 78.41,
+    "bias20": -0.29,
+    "rsi14": 47.4,
+    "k9": 67.0,
+    "d9": 64.0,
+    "dif": -1.796,
+    "macd": -2.67,
+    "osc": 0.874,
     "high52": 144.0,
     "low52": 50.8,
-    "pct_from_high52": -53.82,
-    "vol": 1168000.0,
-    "vol_ma5": 2456000,
-    "vol_ratio": 0.48,
+    "pct_from_high52": -53.47,
+    "vol": 1453000.0,
+    "vol_ma5": 2328200,
+    "vol_ratio": 0.62,
     "ma_alignment": "均線糾結"
    },
    "history": [
-    {
-     "d": "2026-09-29",
-     "c": 95.8,
-     "v": 6605000.0
-    },
     {
      "d": "2026-09-30",
      "c": 96.0,
@@ -741,21 +733,26 @@
      "d": "2026-12-24",
      "c": 66.5,
      "v": 1168000.0
+    },
+    {
+     "d": "2026-12-28",
+     "c": 67.0,
+     "v": 1453000.0
     }
    ],
    "resolved": {
-    "date": "2026-12-24",
+    "date": "2026-12-28",
     "name": "台半",
-    "open": 68.2,
-    "high": 68.3,
-    "low": 65.9,
-    "close": 66.5,
-    "change": 0.1,
-    "volume_shares": 1151000.0,
-    "turnover": 76782900.0,
-    "transactions": 879.0,
+    "open": 66.1,
+    "high": 68.0,
+    "low": 64.6,
+    "close": 67.0,
+    "change": 0.5,
+    "volume_shares": 1432000.0,
+    "turnover": 95620400.0,
+    "transactions": 1127.0,
     "source": "證交所/櫃買官方",
-    "change_pct": 0.15
+    "change_pct": 0.75
    }
   }
  ],
@@ -763,16 +760,17 @@
   {
    "symbol": "^TWII",
    "name": "加權指數",
-   "close": 38040.02,
-   "change": 768.89,
-   "change_pct": 2.06,
-   "date": "2026-12-24",
+   "close": 37870.34,
+   "change": -169.68,
+   "change_pct": -0.45,
+   "date": "2026-12-28",
    "source": "證交所加權指數月歷史",
    "proxy": null
   }
  ],
  "warnings": [
   "2330 Yahoo 不可用，技術面改用證交所官方月成交檔計算",
+  "2330 證交所/櫃買日成交檔只到 2026-12-24，價格改用證交所官方月成交檔 2026-12-28 收盤",
   "5425 Yahoo 不可用，技術面改用櫃買官方月成交檔計算"
  ]
 }
