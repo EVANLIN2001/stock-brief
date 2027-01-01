@@ -1,7 +1,7 @@
 {
  "market": "us",
- "generated_at": "2026-12-31 09:49",
- "trading_date": "2026-12-30",
+ "generated_at": "2027-01-01 09:58",
+ "trading_date": "2026-12-31",
  "stocks": [
   {
    "symbol": "MU",
@@ -9,46 +9,41 @@
    "currency": "USD",
    "market_state": null,
    "technical": {
-    "close": 698.22,
-    "prev_close": 712.35,
-    "change": -14.13,
-    "change_pct": -1.98,
-    "ma5": 737.61,
-    "ma10": 772.99,
-    "ma20": 748.47,
-    "ma60": 800.39,
-    "bias20": -6.71,
-    "rsi14": 43.3,
-    "k9": 15.0,
-    "d9": 30.7,
-    "dif": -4.04,
-    "macd": -0.507,
-    "osc": -3.533,
+    "close": 680.03,
+    "prev_close": 698.22,
+    "change": -18.19,
+    "change_pct": -2.61,
+    "ma5": 719.41,
+    "ma10": 760.82,
+    "ma20": 746.5,
+    "ma60": 794.3,
+    "bias20": -8.9,
+    "rsi14": 41.5,
+    "k9": 11.8,
+    "d9": 24.4,
+    "dif": -9.11,
+    "macd": -2.228,
+    "osc": -6.882,
     "high52": 1213.56,
     "low52": 312.15,
-    "pct_from_high52": -42.47,
-    "vol": 25007138.0,
-    "vol_ma5": 23486443,
-    "vol_ratio": 1.06,
+    "pct_from_high52": -43.96,
+    "vol": 26655707.0,
+    "vol_ma5": 24138852,
+    "vol_ratio": 1.1,
     "ma_alignment": "空頭排列"
    },
    "resolved": {
-    "date": "2026-12-30",
-    "open": 716.28,
-    "high": 720.25,
-    "low": 694.16,
-    "close": 698.22,
-    "change": -14.13,
-    "change_pct": -1.98,
-    "volume_shares": 25007138.0,
+    "date": "2026-12-31",
+    "open": 685.67,
+    "high": 698.0,
+    "low": 672.47,
+    "close": 680.03,
+    "change": -18.19,
+    "change_pct": -2.61,
+    "volume_shares": 26655707.0,
     "source": "stockanalysis.com"
    },
    "history": [
-    {
-     "d": "2026-10-06",
-     "c": 1045.56,
-     "v": 21781240.0
-    },
     {
      "d": "2026-10-07",
      "c": 1088.0,
@@ -342,7 +337,12 @@
     {
      "d": "2026-12-30",
      "c": 698.22,
-     "v": 25007138.0
+     "v": 25230389.0
+    },
+    {
+     "d": "2026-12-31",
+     "c": 680.03,
+     "v": 26655707.0
     }
    ]
   }
@@ -351,40 +351,40 @@
   {
    "symbol": "^SOX",
    "name": "費城半導體（SOXX ETF 代理，非指數點位）",
-   "close": 137.82,
+   "close": 135.67,
    "change": -2.15,
-   "change_pct": -1.54,
-   "date": "2026-12-30",
+   "change_pct": -1.56,
+   "date": "2026-12-31",
    "source": "stockanalysis.com（iShares 半導體 ETF，費半代理）",
    "proxy": "SOXX"
   },
   {
    "symbol": "^IXIC",
    "name": "那斯達克（QQQ ETF 代理，非指數點位）",
-   "close": 669.63,
-   "change": -5.09,
-   "change_pct": -0.75,
-   "date": "2026-12-30",
+   "close": 662.52,
+   "change": -7.11,
+   "change_pct": -1.06,
+   "date": "2026-12-31",
    "source": "stockanalysis.com（Invesco QQQ，那斯達克代理）",
    "proxy": "QQQ"
   },
   {
    "symbol": "^GSPC",
    "name": "S&P 500（SPY ETF 代理，非指數點位）",
-   "close": 728.35,
-   "change": -7.92,
-   "change_pct": -1.08,
-   "date": "2026-12-30",
+   "close": 723.41,
+   "change": -6.2,
+   "change_pct": -0.85,
+   "date": "2026-12-31",
    "source": "stockanalysis.com（SPDR S&P 500 ETF，S&P 500 代理）",
    "proxy": "SPY"
   },
   {
    "symbol": "TSM",
    "name": "台積電 ADR",
-   "close": 341.38,
-   "change": -1.21,
-   "change_pct": -0.35,
-   "date": "2026-12-30",
+   "close": 339.09,
+   "change": -2.29,
+   "change_pct": -0.67,
+   "date": "2026-12-31",
    "source": "stockanalysis.com",
    "proxy": null
   }
