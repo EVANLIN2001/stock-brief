@@ -1,6 +1,6 @@
 {
  "market": "us",
- "generated_at": "2027-01-01 09:58",
+ "generated_at": "2027-01-02 10:06",
  "trading_date": "2026-12-31",
  "stocks": [
   {
@@ -27,9 +27,9 @@
     "high52": 1213.56,
     "low52": 312.15,
     "pct_from_high52": -43.96,
-    "vol": 26655707.0,
-    "vol_ma5": 24138852,
-    "vol_ratio": 1.1,
+    "vol": 26776541.0,
+    "vol_ma5": 24163018,
+    "vol_ratio": 1.11,
     "ma_alignment": "空頭排列"
    },
    "resolved": {
@@ -40,7 +40,7 @@
     "close": 680.03,
     "change": -18.19,
     "change_pct": -2.61,
-    "volume_shares": 26655707.0,
+    "volume_shares": 26776541.0,
     "source": "stockanalysis.com"
    },
    "history": [
@@ -342,7 +342,7 @@
     {
      "d": "2026-12-31",
      "c": 680.03,
-     "v": 26655707.0
+     "v": 26776541.0
     }
    ]
   }
@@ -360,13 +360,13 @@
   },
   {
    "symbol": "^IXIC",
-   "name": "那斯達克（QQQ ETF 代理，非指數點位）",
-   "close": 662.52,
-   "change": -7.11,
-   "change_pct": -1.06,
+   "name": "那斯達克",
+   "close": 24493.17,
+   "change": -236.65,
+   "change_pct": -0.96,
    "date": "2026-12-31",
-   "source": "stockanalysis.com（Invesco QQQ，那斯達克代理）",
-   "proxy": "QQQ"
+   "source": "Yahoo Finance",
+   "proxy": null
   },
   {
    "symbol": "^GSPC",
